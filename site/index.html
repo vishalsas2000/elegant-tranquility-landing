@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elegant Tranquility RR Nagar</title>
-<meta name="description" content="Elegant Tranquility by Elegant Altima, Rajarajeshwari Nagar, Bengaluru. 2 & 3 BHK apartments and 4 BHK duplexes from ₹1.21 Cr*. Possession March 2027. RERA PRM/KA/RERA/1251/310/PR/300523/005959.">
+<meta name="description" content="Elegant Tranquility by Elegant Altima, Rajarajeshwari Nagar, Bengaluru. 2 & 3 BHK apartments and 4 BHK duplexes from ₹1.21 Cr. Phase I ready to move in; Phase II March 2027; Phase III December 2027. RERA PRM/KA/RERA/1251/310/PR/300523/005959.">
 <!-- Google Tag Manager / gtag: paste your snippet here -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -95,35 +95,51 @@ a{color:inherit}
 .f .note{font-size:12px;color:var(--mute);margin:0;text-align:center}
 .facts h1{font-size:clamp(36px,5.2vw,62px);color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.25)}
 .facts .tag{font-size:clamp(16px,1.8vw,20px);margin:10px 0 20px;color:#f4e4e2}
+.facts .mtag,.mpic{display:none}
 .facts ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
 .facts li{display:flex;gap:10px;align-items:flex-start}
 .facts li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:#e8b9b4}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:rgba(255,255,255,.25);border-radius:14px;overflow:hidden;backdrop-filter:blur(6px)}
-.kpis div{background:rgba(36,20,23,.62);padding:14px 16px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.22);border-radius:14px;overflow:hidden;backdrop-filter:blur(6px)}
+.kpis>div{background:rgba(36,20,23,.6);padding:14px 16px}
 .kpis small{display:block;font-size:12px;color:#e8cfcc}
-.kpis b{font-family:Marcellus,serif;font-weight:400;font-size:clamp(19px,2vw,24px);line-height:1.25;display:block}
-.rera{font-size:12px;color:#e0c9c6;margin-top:14px;overflow-wrap:anywhere}
-.mhead{display:none}
+.kpis>div>b{font-family:Marcellus,serif;font-weight:400;font-size:clamp(19px,2vw,24px);line-height:1.25;display:block}
+.kpis .poss{grid-column:1/-1}
+.phases{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts .phases li{display:block}.facts .phases li::before{display:none}
+.phases li{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);border-radius:10px;padding:8px 12px}
+.phases span{display:block;font-size:11.5px;font-weight:600;color:#e8cfcc}
+.phases b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:clamp(16px,1.6vw,20px);line-height:1.2;color:#fff}
+.phases li.now{background:#f4e4e2;border-color:#f4e4e2}
+.phases li.now span{color:var(--rose)}.phases li.now b{color:var(--plum)}
+.phases li.now span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3c9a5f;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 3px rgba(60,154,95,.18)}
 .lead-col{order:2}
 @media(max-width:760px){
-  .hero{background-position:70% top;padding-top:18px}
-  .hero::before{background:linear-gradient(180deg,rgba(42,26,29,.55) 0%,rgba(42,26,29,.85) 45%,rgba(52,33,36,.94) 100%)}
-  .hero .wrap{grid-template-columns:1fr;gap:26px}
-  .lead-col{order:0}
-  .mhead{display:block;position:relative;height:clamp(150px,24vh,200px);border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 14px 34px rgba(20,8,10,.35)}
-  .mhead img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
-  .mhead div{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(to top,rgba(30,17,20,.88),rgba(30,17,20,0))}
-  .mhead h1{font-size:26px;color:#fff}.mhead p{margin:3px 0 0;color:#f4e4e2;font-size:13px;line-height:1.35}
-  .facts h1,.facts .tag{display:none}
-  .kpis{grid-template-columns:1fr}
-  .kpis div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .kpis b{text-align:right;white-space:nowrap}
+  .hero{background:linear-gradient(180deg,#2e1d20 0%,#3f2a2d 34%,#5e3d40 62%,#9c7472 86%,#f4e4e2 100%);padding:0 16px 56px}
+  .hero::before{display:none}
+  .hero::after{height:60px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "form" "list" "kpi";gap:0}
+  .lead-col,.facts{display:contents}
+  .mpic{display:block;grid-area:pic;position:relative;margin:0 -16px;height:clamp(196px,28vh,250px);overflow:hidden}
+  .mpic img{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(.92);-webkit-mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.55) 68%,transparent 100%);mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.55) 68%,transparent 100%)}
+  .mpic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(63,42,45,.05),rgba(46,29,32,.25))}
+  .ftitle{grid-area:pic;align-self:end;position:relative;z-index:1;padding:0 2px 18px}
+  .facts h1{font-size:32px;line-height:1.05;text-shadow:0 2px 16px rgba(20,8,10,.55)}
+  .facts .tag{display:none}
+  .facts .mtag{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font-size:15px;font-weight:600;color:#fbeeee;text-shadow:0 1px 10px rgba(20,8,10,.5)}
+  .chip{background:#f4e4e2;color:var(--plum);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;text-shadow:none;white-space:nowrap}
+  .card{grid-area:form;margin-top:2px;padding:18px 18px 16px;border-radius:20px;background:rgba(255,255,255,.98);box-shadow:0 20px 44px rgba(20,8,10,.3),0 0 0 1px rgba(244,228,226,.6)}
+  .card h2{font-size:22px}.card p.sub{font-size:13px;margin:4px 0 12px}
+  .facts ul{grid-area:list;margin:28px 0 18px}
+  .kpis{grid-area:kpi;grid-template-columns:1fr}
+  .kpis>div:not(.poss){display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .kpis>div>b{text-align:right;white-space:nowrap}
+  .phases{gap:6px}.phases li{padding:8px}.phases b{font-size:15px}
 }
 </style>
 <section class="hero" id="top">
   <div class="wrap">
     <div class="lead-col">
-    <div class="mhead"><img src="img/elevation.jpg" alt="Elegant Tranquility towers and landscaped entrance" width="1015" height="1080" fetchpriority="high"><div><h1>Elegant Tranquility</h1><p>2, 3 &amp; 4 BHK in RR Nagar · from ₹1.21 Cr · Possession March 2027</p></div></div>
+    <div class="mpic"><img src="img/aerial-m.jpg" alt="Aerial view of Elegant Tranquility towers in RR Nagar" width="900" height="648" fetchpriority="high"></div>
     <div class="card" id="heroForm">
       <h2>Get the best price &amp; brochure</h2>
       <p class="sub">Share your details and our team will call you back with the cost sheet and site-visit slots.</p>
@@ -139,8 +155,11 @@ a{color:inherit}
     </div>
     </div>
     <div class="facts">
-      <h1>Elegant Tranquility</h1>
-      <p class="tag">Bengaluru's first island apartments in Rajarajeshwari Nagar, by Elegant Altima</p>
+      <div class="ftitle">
+        <h1>Elegant Tranquility</h1>
+        <p class="tag">Bengaluru's first island apartments in Rajarajeshwari Nagar, by Elegant Altima</p>
+        <p class="mtag"><span>2, 3 &amp; 4 BHK in RR Nagar</span><span class="chip">From ₹1.21 Cr</span></p>
+      </div>
       <ul>
         <li>2 &amp; 3 BHK apartments and 4 BHK duplexes</li>
         <li>40+ indoor &amp; outdoor amenities on ground, podium &amp; terrace levels</li>
@@ -150,7 +169,13 @@ a{color:inherit}
       <div class="kpis">
         <div><small>Starting price</small><b>₹1.21 Cr</b></div>
         <div><small>Starting configuration</small><b>2 BHK · 1018 sq&nbsp;ft</b></div>
-        <div><small>Possession</small><b>March 2027</b></div>
+        <div class="poss"><small>Possession</small>
+          <ol class="phases">
+            <li class="now"><span>Phase I</span><b>Ready to move in</b></li>
+            <li><span>Phase II</span><b>March 2027</b></li>
+            <li><span>Phase III</span><b>December 2027</b></li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
