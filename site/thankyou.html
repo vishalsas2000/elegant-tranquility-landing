@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P7B7TRMT');
+window.gtag=window.gtag||function(){dataLayer.push(arguments);};</script>
+<!-- End Google Tag Manager -->
 <meta name="robots" content="noindex">
 <title>Thank You – Elegant Tranquility</title>
-<!-- Google Ads: paste your gtag.js base snippet here, then set ADS_SEND_TO below -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +36,9 @@ footer{background:#d9d9d9;font-size:12px;text-align:center;padding:14px 16px;col
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P7B7TRMT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <header class="top"><img src="img/channel-partner.png" alt="Elegant Hermitage – Authorised Channel Partner"><small>Authorised<br>Channel Partner</small></header>
 <main>
   <div class="card">
@@ -59,7 +69,13 @@ if (new URLSearchParams(location.search).get("s") === "0") {
   document.getElementById("m").textContent = "Tap “Chat on WhatsApp” to send your details to our team instantly, or call us on 99028 24901.";
 }
 if (window.gtag && ADS_SEND_TO) gtag("event", "conversion", { send_to: ADS_SEND_TO });
-if (window.dataLayer) dataLayer.push({ event: "thank_you_view" });
+window.dataLayer = window.dataLayer || [];
+dataLayer.push({ event: "thank_you_view" });
+// one conversion per lead: fires only when the visitor arrives from a form submit
+if (d && !d.counted) {
+  dataLayer.push({ event: "generate_lead", form_source: d.source || "", lead_sent: !!d.sent });
+  try { d.counted = true; localStorage.setItem("et_lead_data", JSON.stringify(d)); } catch(e){}
+}
 }
 </script>
 </body>

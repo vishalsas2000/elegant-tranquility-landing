@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P7B7TRMT');
+window.gtag=window.gtag||function(){dataLayer.push(arguments);};</script>
+<!-- End Google Tag Manager -->
 <title>Elegant Tranquility RR Nagar</title>
 <meta name="description" content="Elegant Tranquility by Elegant Altima, Rajarajeshwari Nagar, Bengaluru. 2 & 3 BHK apartments and 4 BHK duplexes from ₹1.21 Cr. Phase I ready to move in; Phase II March 2027; Phase III December 2027. RERA PRM/KA/RERA/1251/310/PR/300523/005959.">
-<!-- Google Tag Manager / gtag: paste your snippet here -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -32,6 +39,9 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P7B7TRMT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <style>
 .top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -639,10 +649,11 @@ document.querySelectorAll(".lead-form").forEach(f => f.addEventListener("submit"
       try { await fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}); sent = true; } catch(y){ sent = false; }
     }
   } else console.warn("CONFIG.endpoint is empty: lead not stored", lead);
-  if (window.dataLayer) dataLayer.push({event:"lead_submit", form_source:f.dataset.source, lead_sent:sent});
+  window.dataLayer = window.dataLayer || [];
+  dataLayer.push({event:"lead_submit", form_source:f.dataset.source, lead_sent:sent});
   try { sessionStorage.setItem("et_lead","1"); } catch(x){}
   document.body.classList.add("unlocked");
-  try { localStorage.setItem("et_lead_data", JSON.stringify({name, phone, email, interest:lead.interest, config:lead.config, budget:lead.budget, sent})); } catch(x){}
+  try { localStorage.setItem("et_lead_data", JSON.stringify({name, phone, email, source:f.dataset.source, interest:lead.interest, config:lead.config, budget:lead.budget, sent})); } catch(x){}
   const ty = "thankyou.html" + (sent ? "" : "?s=0");
   btn.disabled = false; btn.textContent = label; f.reset(); closeAll();
   if (tab && !tab.closed) { try { tab.location.href = new URL(ty, location.href).href; } catch(x){ location.href = ty; } }
