@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thank You – Elegant Tranquility</title>
+<!-- Google Ads: paste your gtag.js base snippet here, then set ADS_SEND_TO below -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--rose:#8f5d5d;--rose-d:#6e4446;--plum:#3f2a2d;--blush:#f4e4e2;--ink:#3a2c2e;--mute:#76666a;--line:#e6d5d3;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:16px/1.6 Manrope,system-ui,sans-serif;color:var(--ink);background:#2a1a1d url(img/elevation.jpg) center/cover fixed}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;align-items:center;gap:8px}
+.top img{height:40px}.top small{font-size:11px;line-height:1.25;color:var(--mute)}
+main{flex:1;display:grid;place-items:center;padding:32px 16px;background:linear-gradient(180deg,rgba(42,26,29,.82),rgba(63,42,45,.9))}
+.card{background:#fff;border-radius:20px;padding:clamp(26px,5vw,44px);max-width:520px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(20,8,10,.35)}
+.tick{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--blush);display:grid;place-items:center}
+h1{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(32px,6vw,44px);line-height:1.1;margin:0;color:var(--plum)}
+p{color:var(--mute);margin:12px 0 0}
+.btns{display:grid;gap:10px;margin-top:24px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;background:var(--rose);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{background:var(--rose-d)}.btn.wa{background:var(--wa)}.btn.ghost{background:none;color:var(--rose);box-shadow:inset 0 0 0 1.5px var(--rose)}
+.next{text-align:left;margin-top:22px;padding:16px 18px;background:#fbf4f3;border-radius:12px;font-size:14px}
+.next ol{margin:6px 0 0;padding-left:18px}
+footer{background:#d9d9d9;font-size:12px;text-align:center;padding:14px 16px;color:#333}
+:focus-visible{outline:3px solid #c98f8f;outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top"><img src="img/channel-partner.png" alt="Elegant Hermitage – Authorised Channel Partner"><small>Authorised<br>Channel Partner</small></header>
+<main>
+  <div class="card">
+    <div class="tick"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#8f5d5d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="t">Thank you!</h1>
+    <p id="m">We have received your enquiry for Elegant Tranquility, RR Nagar. Our relationship manager will call you shortly with the cost sheet, floor plans and site-visit slots.</p>
+    <div class="next"><b>What happens next</b><ol><li>A call from our team to understand your needs</li><li>Detailed cost sheet &amp; brochure on WhatsApp / email</li><li>Site visit at a time that suits you</li></ol></div>
+    <div class="btns">
+      <a class="btn wa" id="wa" href="https://wa.me/919902824901?text=Hi%21%20I%20am%20interested%20in%20Elegant%20Tranquility" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="btn" href="tel:+919902824901">Call 99028 24901</a>
+      <a class="btn ghost" href="index.html">Back to project page</a>
+    </div>
+  </div>
+</main>
+<footer>Four Corners Property (Authorized Marketing Partner) · Agent RERA PRM/KA/RERA/1251/310/AG/231216/004332 · Project RERA PRM/KA/RERA/1251/310/PR/300523/005959</footer>
+<script>
+{
+const ADS_SEND_TO = "";   // e.g. "AW-XXXXXXXXX/abcDEF123"
+const WA = "919902824901";
+let d = null;
+try { d = JSON.parse(localStorage.getItem("et_lead_data") || "null"); } catch(e){}
+if (d) {
+  if (d.name) document.getElementById("t").textContent = "Thank you, " + d.name.split(" ")[0] + "!";
+  const text = `Hi! I am interested in Elegant Tranquility\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}${d.interest?`\nInterested in: ${d.interest}`:""}${d.config?`\nConfiguration: ${d.config}, Budget: ${d.budget}`:""}`;
+  document.getElementById("wa").href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+}
+if (new URLSearchParams(location.search).get("s") === "0") {
+  document.getElementById("m").textContent = "Tap “Chat on WhatsApp” to send your details to our team instantly, or call us on 99028 24901.";
+}
+if (window.gtag && ADS_SEND_TO) gtag("event", "conversion", { send_to: ADS_SEND_TO });
+if (window.dataLayer) dataLayer.push({ event: "thank_you_view" });
+}
+</script>
+</body>
+</html>
