@@ -44,6 +44,18 @@ a{color:inherit}
 .top .call{margin-left:8px;min-height:40px;padding:0 16px;font-size:14px}
 @media(max-width:1000px){.nav{display:none}.top .call{margin-left:auto}}
 @media(max-width:420px){.top .call span{display:none}}
+.nav .mcall{display:none}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:10px;background:var(--blush2);cursor:pointer;place-items:center;padding:0}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:var(--plum);border-radius:2px;position:relative;transition:transform .2s,background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.top.open .burger span{background:transparent}.top.open .burger span::before{transform:translateY(6px) rotate(45deg)}.top.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:760px){
+  .top .call{display:none}.burger{display:grid}
+  .top.open .nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(20,8,10,.12);padding:6px max(5vw,16px) 14px}
+  .top.open .nav a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:16px}
+  .top.open .nav .mcall{display:flex;margin-top:12px;border-bottom:0;color:#fff;justify-content:center}
+}
 </style>
 <header class="top">
   <div class="wrap">
@@ -51,9 +63,11 @@ a{color:inherit}
       <img src="img/channel-partner.png" alt="Elegant Hermitage – Authorised Channel Partner" width="90" height="40">
       <small>Authorised<br>Channel Partner</small>
     </a>
-    <nav class="nav" aria-label="Sections">
+    <nav class="nav" id="siteNav" aria-label="Sections">
       <a href="#overview">Overview</a><a href="#price">Price Plan</a><a href="#plans">Floor Plans</a><a href="#amenities">Amenities</a><a href="#location">Location</a><a href="#gallery">Gallery</a><a href="#enquire">Enquire</a>
+      <a class="btn mcall" href="tel:+919902824901">Call 99028 24901</a>
     </nav>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span></button>
     <a class="btn call" href="tel:+919902824901" aria-label="Call 9902824901">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
       <span>99028 24901</span>
@@ -69,6 +83,7 @@ a{color:inherit}
 .card{background:#fff;color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 60px rgba(20,8,10,.35)}
 .card h2{font-size:clamp(24px,3vw,28px)}
 .card p.sub{margin:6px 0 16px;color:var(--mute);font-size:14px}
+#enquire .card h2{font-size:clamp(24px,3vw,28px)}
 .f{display:grid;gap:12px}
 .f label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--ink)}
 .f input,.f select{width:100%;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font:16px Manrope,sans-serif;color:var(--ink);background:#fff}
@@ -95,8 +110,10 @@ a{color:inherit}
   .hero::before{background:linear-gradient(180deg,rgba(42,26,29,.55) 0%,rgba(42,26,29,.85) 45%,rgba(52,33,36,.94) 100%)}
   .hero .wrap{grid-template-columns:1fr;gap:26px}
   .lead-col{order:0}
-  .mhead{display:block;margin-bottom:14px}
-  .mhead h1{font-size:30px;color:#fff}.mhead p{margin:4px 0 0;color:#f4e4e2;font-size:14px}
+  .mhead{display:block;position:relative;height:clamp(150px,24vh,200px);border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 14px 34px rgba(20,8,10,.35)}
+  .mhead img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+  .mhead div{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(to top,rgba(30,17,20,.88),rgba(30,17,20,0))}
+  .mhead h1{font-size:26px;color:#fff}.mhead p{margin:3px 0 0;color:#f4e4e2;font-size:13px;line-height:1.35}
   .facts h1,.facts .tag{display:none}
   .kpis{grid-template-columns:1fr}
   .kpis div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
@@ -106,14 +123,15 @@ a{color:inherit}
 <section class="hero" id="top">
   <div class="wrap">
     <div class="lead-col">
-    <div class="mhead"><h1>Elegant Tranquility</h1><p>2, 3 &amp; 4 BHK in RR Nagar · from ₹1.21 Cr* · Possession March 2027</p></div>
+    <div class="mhead"><img src="img/elevation.jpg" alt="Elegant Tranquility towers and landscaped entrance" width="1015" height="1080" fetchpriority="high"><div><h1>Elegant Tranquility</h1><p>2, 3 &amp; 4 BHK in RR Nagar · from ₹1.21 Cr · Possession March 2027</p></div></div>
     <div class="card" id="heroForm">
       <h2>Get the best price &amp; brochure</h2>
       <p class="sub">Share your details and our team will call you back with the cost sheet and site-visit slots.</p>
       <form class="f lead-form" data-source="hero" novalidate>
         <label>Name<input name="name" autocomplete="name" required placeholder="Your full name"></label>
-        <label>Email ID<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
         <label>Phone number<span class="ph"><span>+91</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" required placeholder="10-digit mobile"></span></label>
+        <label>Email ID<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="err" role="alert"></div>
         <button class="btn" type="submit">Get Price Details</button>
         <p class="note">By submitting, you agree to be contacted by call, SMS, email or WhatsApp.</p>
@@ -128,14 +146,12 @@ a{color:inherit}
         <li>40+ indoor &amp; outdoor amenities on ground, podium &amp; terrace levels</li>
         <li>8 mins to RR Nagar Metro, 3 mins to Mysore Road highway</li>
         <li>Monolithic shear-wall structure, Schindler lifts, Grohe &amp; American Standard fittings</li>
-        <li>Booking amount ₹3 lakh · construction-linked payment plan</li>
       </ul>
       <div class="kpis">
-        <div><small>Starting price</small><b>₹1.21 Cr*</b></div>
+        <div><small>Starting price</small><b>₹1.21 Cr</b></div>
         <div><small>Starting configuration</small><b>2 BHK · 1018 sq&nbsp;ft</b></div>
         <div><small>Possession</small><b>March 2027</b></div>
       </div>
-      <p class="rera">Project RERA: PRM/KA/RERA/1251/310/PR/300523/005959 · *Plus GST, registration &amp; other charges</p>
     </div>
   </div>
 </section>
@@ -190,7 +206,7 @@ a{color:inherit}
 <section class="band" id="price">
   <div class="wrap">
     <h2>Price plan</h2>
-    <p class="lead">All-in price of the unit, one covered car park, power &amp; water provisions and clubhouse. Basic rate from ₹11,000 per sq ft.</p>
+    <p class="lead">Basic rate from ₹11,000 per sq ft.</p>
     <div class="pc" id="priceCards"></div>
   </div>
 </section>
@@ -323,7 +339,6 @@ body.unlocked .fp .im .zoom{display:block}
       <ul>
         <li>Detailed cost sheet for your preferred unit</li>
         <li>Complete brochure and floor plans</li>
-        <li>Free pick-up and drop for site visits</li>
         <li>Home-loan assistance</li>
       </ul>
       <div class="ctas">
@@ -332,17 +347,16 @@ body.unlocked .fp .im .zoom{display:block}
       </div>
     </div>
     <div class="card">
+      <h2>Schedule your site visit</h2>
+      <p class="sub">Share your details and our team will call you back with the cost sheet and site-visit slots.</p>
       <form class="f lead-form" data-source="enquiry-section" novalidate>
         <label>Name<input name="name" autocomplete="name" required placeholder="Your full name"></label>
-        <label>Email ID<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
         <label>Phone number<span class="ph"><span>+91</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" required placeholder="10-digit mobile"></span></label>
-        <div class="two">
-          <label>Configuration<select name="config"><option>2 BHK</option><option>3 BHK</option><option>4 BHK Duplex</option></select></label>
-          <label>Budget<select name="budget"><option>₹1.2 – 1.5 Cr</option><option>₹1.5 – 2 Cr</option><option>₹2 – 2.75 Cr</option></select></label>
-        </div>
+        <label>Email ID<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="err" role="alert"></div>
         <button class="btn" type="submit">Schedule Site Visit</button>
-        <p class="note">Your details are safe with us.</p>
+        <p class="note">By submitting, you agree to be contacted by call, SMS, email or WhatsApp.</p>
       </form>
     </div>
   </div>
@@ -440,9 +454,10 @@ footer address{font-style:normal;text-transform:uppercase;line-height:1.8}
     <p class="sub" style="color:var(--mute);font-size:14px;margin:6px 0 16px">Get the cost sheet, floor plans and brochure.</p>
     <form class="f lead-form" data-source="popup" novalidate>
       <label>Name<input name="name" autocomplete="name" required placeholder="Your full name"></label>
-      <label>Email ID<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
       <label>Phone number<span class="ph"><span>+91</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" required placeholder="10-digit mobile"></span></label>
-      <div class="err" role="alert"></div>
+      <label>Email ID<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="err" role="alert"></div>
       <button class="btn" type="submit">Submit</button>
     </form>
   </div>
@@ -466,7 +481,7 @@ footer address{font-style:normal;text-transform:uppercase;line-height:1.8}
 {
 /* ===== CONFIG: set these before going live ===== */
 const CONFIG = {
-  endpoint: "",               // your lead API / Google Apps Script / CRM webhook URL (POST, JSON)
+  endpoint: "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE",   // ends with /exec
   phone: "919902824901",      // WhatsApp number with country code
   // Google Ads conversion is fired on thankyou.html (set it there)
 };
@@ -496,6 +511,13 @@ $("#priceCards").innerHTML = groups.map(([k,title]) => {
   <button class="btn" type="button" data-open-form="Cost sheet: ${k}">Get ${k} cost sheet</button></article>`;
 }).join("");
 
+/* mobile menu */
+const topBar = $(".top"), burger = $(".burger");
+const setMenu = o => { topBar.classList.toggle("open", o); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Close menu" : "Open menu"); };
+burger.addEventListener("click", () => setMenu(!topBar.classList.contains("open")));
+document.querySelectorAll("#siteNav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
 /* floor plans */
 const grid = $("#fpGrid");
 let lbList = [], lbI = 0;
@@ -505,7 +527,7 @@ function renderPlans(t){
     return;
   }
   const list = units.filter(u => u.t.startsWith(t));
-  grid.innerHTML = list.map((u,i) => `<article class="fp"><div class="im"><img src="img/${u.img[0]}.jpg" alt="${u.n} ${u.t} floor plan" loading="lazy"><button class="btn" type="button" data-open-form="Floor plan: ${u.n} ${u.t}">View floor plan</button><button class="zoom" type="button" data-plan="${units.indexOf(u)}" aria-label="Enlarge ${u.n} plan"></button></div><div class="tx"><h3>${u.n} · ${u.t}</h3><p>${u.sba} sq ft super built-up · ${u.ca} sq ft carpet</p><p>${u.f} facing${u.img.length>1?" · 2 levels":""} · <b style="color:var(--rose)">${cr(u.p)}*</b></p></div></article>`).join("");
+  grid.innerHTML = list.map((u,i) => `<article class="fp"><div class="im"><img src="img/${u.img[0]}.jpg" alt="${u.n} ${u.t} floor plan" loading="lazy"><button class="btn" type="button" data-open-form="Floor plan: ${u.n} ${u.t}">View floor plan</button><button class="zoom" type="button" data-plan="${units.indexOf(u)}" aria-label="Enlarge ${u.n} plan"></button></div><div class="tx"><h3>${u.n} · ${u.t}</h3><p>${u.sba} sq ft super built-up · ${u.ca} sq ft carpet</p><p>${u.f} facing${u.img.length>1?" · 2 levels":""} · <b style="color:var(--rose)">${cr(u.p)}</b></p></div></article>`).join("");
 }
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x===b));
@@ -572,17 +594,25 @@ document.querySelectorAll(".lead-form").forEach(f => f.addEventListener("submit"
   const name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.replace(/\D/g,"");
   let msg = "";
   if (name.length < 2) msg = "Please enter your name.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) msg = "Please enter a valid email ID.";
   else if (!/^[6-9]\d{9}$/.test(phone)) msg = "Please enter a valid 10-digit mobile number.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) msg = "Please enter a valid email ID.";
   err.textContent = msg;
   if (msg) return;
-  const lead = { name, email, phone:"+91"+phone, project:"Elegant Tranquility", source:f.dataset.source, interest:f.dataset.interest||"", config:f.config?.value||"", budget:f.budget?.value||"", page:location.href, ...track, time:new Date().toString() };
+  const lead = { name, email, phone:"+91"+phone, project:"Elegant Tranquility", source:f.dataset.source, interest:f.dataset.interest||"", config:f.config?.value||"", budget:f.budget?.value||"", page:location.href, website:f.website?.value||"", ...track, time:new Date().toString() };
   let tab = null;
   try { tab = window.open("", "_blank"); } catch(x){ tab = null; }   // opened during the click so browsers allow it
   btn.disabled = true; const label = btn.textContent; btn.textContent = "Submitting…";
   let sent = false;
-  if (CONFIG.endpoint){
-    try { const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(lead)}); sent = r.ok; } catch(x){ sent = false; }
+  if (CONFIG.endpoint && CONFIG.endpoint.startsWith("https://")){
+    const body = JSON.stringify(lead);   // text/plain avoids a CORS preflight, which Google Apps Script does not answer
+    try {
+      const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body});
+      const j = await r.json().catch(()=>({ok:r.ok}));
+      sent = !!j.ok;
+    } catch(x){
+      // response unreadable (CORS): send again blind; the CRM ignores a repeat from the same phone within 3 minutes
+      try { await fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}); sent = true; } catch(y){ sent = false; }
+    }
   } else console.warn("CONFIG.endpoint is empty: lead not stored", lead);
   if (window.dataLayer) dataLayer.push({event:"lead_submit", form_source:f.dataset.source, lead_sent:sent});
   try { sessionStorage.setItem("et_lead","1"); } catch(x){}
