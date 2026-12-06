@@ -518,6 +518,7 @@ footer address{font-style:normal;text-transform:uppercase;line-height:1.8}
 const CONFIG = {
   endpoint: "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE",   // ends with /exec
   phone: "919902824901",      // WhatsApp number with country code
+  leadEmail: "vishalsas2000@gmail.com",   // every enquiry is emailed here (via FormSubmit.co)
   // Google Ads conversion is fired on thankyou.html (set it there)
 };
 
@@ -637,18 +638,47 @@ document.querySelectorAll(".lead-form").forEach(f => f.addEventListener("submit"
   let tab = null;
   try { tab = window.open("", "_blank"); } catch(x){ tab = null; }   // opened during the click so browsers allow it
   btn.disabled = true; const label = btn.textContent; btn.textContent = "Submitting…";
-  let sent = false;
-  if (CONFIG.endpoint && CONFIG.endpoint.startsWith("https://")){
+  const within = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(false), ms))]);
+
+  // 1) email the lead
+  const emailLead = async () => {
+    if (!CONFIG.leadEmail || lead.website) return false;
+    const label = {hero:"Top form", "enquiry-section":"Site-visit form", popup:"Pop-up form"}[lead.source] || lead.source;
+    try {
+      const r = await fetch("https://formsubmit.co/ajax/" + CONFIG.leadEmail, {
+        method: "POST",
+        headers: {"Content-Type":"application/json", "Accept":"application/json"},
+        body: JSON.stringify({
+          _subject: `New lead: ${name} – Elegant Tranquility`,
+          _template: "table", _captcha: "false",
+          Name: name, Phone: lead.phone, Email: email,
+          "Form": label, "Interested in": lead.interest || "-",
+          "Source": track.utm_source || (track.gclid ? "google ads" : "direct"),
+          "Campaign": track.utm_campaign || "-", "Keyword": track.utm_term || "-",
+          "Page": location.href, "Submitted at": new Date().toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})
+        })
+      });
+      const j = await r.json().catch(() => ({}));
+      return r.ok && String(j.success) !== "false";
+    } catch(x){ return false; }
+  };
+
+  // 2) save the lead in the Google Sheet CRM (once its URL is set)
+  const sheetLead = async () => {
+    if (!(CONFIG.endpoint && CONFIG.endpoint.startsWith("https://"))) return false;
     const body = JSON.stringify(lead);   // text/plain avoids a CORS preflight, which Google Apps Script does not answer
     try {
       const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body});
       const j = await r.json().catch(()=>({ok:r.ok}));
-      sent = !!j.ok;
+      return !!j.ok;
     } catch(x){
       // response unreadable (CORS): send again blind; the CRM ignores a repeat from the same phone within 3 minutes
-      try { await fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}); sent = true; } catch(y){ sent = false; }
+      try { await fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}); return true; } catch(y){ return false; }
     }
-  } else console.warn("CONFIG.endpoint is empty: lead not stored", lead);
+  };
+
+  const [mailed, saved] = await Promise.all([within(emailLead(), 8000), within(sheetLead(), 8000)]);
+  const sent = !!(mailed || saved);
   window.dataLayer = window.dataLayer || [];
   dataLayer.push({event:"lead_submit", form_source:f.dataset.source, lead_sent:sent});
   try { sessionStorage.setItem("et_lead","1"); } catch(x){}
