@@ -73,7 +73,17 @@ window.dataLayer = window.dataLayer || [];
 dataLayer.push({ event: "thank_you_view" });
 // one conversion per lead: fires only when the visitor arrives from a form submit
 if (d && !d.counted) {
-  dataLayer.push({ event: "generate_lead", form_source: d.source || "", lead_sent: !!d.sent });
+  const email = String(d.email || "").trim().toLowerCase();
+  const digits = String(d.phone || "").replace(/\D/g, "").slice(-10);
+  const phone = digits ? "+91" + digits : "";
+  dataLayer.push({
+    event: "lead_generated",
+    form_source: d.source || "",
+    lead_sent: !!d.sent,
+    email: email,
+    phone_number: phone,
+    user_data: { email: email, phone_number: phone }   // ready for Google Ads Enhanced Conversions
+  });
   try { d.counted = true; localStorage.setItem("et_lead_data", JSON.stringify(d)); } catch(e){}
 }
 }
