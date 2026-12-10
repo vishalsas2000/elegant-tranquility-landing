@@ -518,7 +518,8 @@ footer address{font-style:normal;text-transform:uppercase;line-height:1.8}
 const CONFIG = {
   endpoint: "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE",   // ends with /exec
   phone: "919902824901",      // WhatsApp number with country code
-  leadEmail: "vishalsas2000@gmail.com",   // every enquiry is emailed here (via FormSubmit.co)
+  web3formsKey: "bfd3f1f0-fb83-468a-b34d-e0b46f5e5bb6",   // Web3Forms access key: emails every enquiry to vishalsas2000@gmail.com
+  leadEmail: "vishalsas2000@gmail.com",   // backup: FormSubmit.co sends here only if Web3Forms fails
   // Google Ads conversion is fired on thankyou.html (set it there)
 };
 
@@ -640,27 +641,30 @@ document.querySelectorAll(".lead-form").forEach(f => f.addEventListener("submit"
   btn.disabled = true; const label = btn.textContent; btn.textContent = "Submitting…";
   const within = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(false), ms))]);
 
-  // 1) email the lead
+  // 1) email the lead: Web3Forms first, FormSubmit only if Web3Forms fails
+  const formLabel = {hero:"Top form", "enquiry-section":"Site-visit form", popup:"Pop-up form"}[lead.source] || lead.source;
+  const details = {
+    Name: name, Phone: lead.phone, Email: email,
+    "Form": formLabel, "Interested in": lead.interest || "-",
+    "Source": track.utm_source || (track.gclid ? "google ads" : "direct"),
+    "Campaign": track.utm_campaign || "-", "Keyword": track.utm_term || "-",
+    "Page": location.href, "Submitted at": new Date().toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})
+  };
+  const subject = `New lead: ${name} – Elegant Tranquility`;
+  const postJSON = async (url, data) => {
+    const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data)});
+    const j = await r.json().catch(() => ({}));
+    if (!(r.ok && j.success !== false && String(j.success) !== "false")) console.warn("Lead email failed:", url, r.status, j);
+    return r.ok && j.success !== false && String(j.success) !== "false";
+  };
+  const viaWeb3Forms = () => CONFIG.web3formsKey ? postJSON("https://api.web3forms.com/submit",
+    {access_key: CONFIG.web3formsKey, subject, from_name: "Elegant Tranquility website", replyto: email, botcheck: "", ...details}).catch(e => (console.warn("Web3Forms error:", e), false)) : Promise.resolve(false);
+  const viaFormSubmit = () => CONFIG.leadEmail ? postJSON("https://formsubmit.co/ajax/" + CONFIG.leadEmail,
+    {_subject: subject, _template: "table", _captcha: "false", ...details}).catch(e => (console.warn("FormSubmit error:", e), false)) : Promise.resolve(false);
   const emailLead = async () => {
-    if (!CONFIG.leadEmail || lead.website) return false;
-    const label = {hero:"Top form", "enquiry-section":"Site-visit form", popup:"Pop-up form"}[lead.source] || lead.source;
-    try {
-      const r = await fetch("https://formsubmit.co/ajax/" + CONFIG.leadEmail, {
-        method: "POST",
-        headers: {"Content-Type":"application/json", "Accept":"application/json"},
-        body: JSON.stringify({
-          _subject: `New lead: ${name} – Elegant Tranquility`,
-          _template: "table", _captcha: "false",
-          Name: name, Phone: lead.phone, Email: email,
-          "Form": label, "Interested in": lead.interest || "-",
-          "Source": track.utm_source || (track.gclid ? "google ads" : "direct"),
-          "Campaign": track.utm_campaign || "-", "Keyword": track.utm_term || "-",
-          "Page": location.href, "Submitted at": new Date().toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})
-        })
-      });
-      const j = await r.json().catch(() => ({}));
-      return r.ok && String(j.success) !== "false";
-    } catch(x){ return false; }
+    if (lead.website) return false;                      // hidden honeypot filled = bot
+    if (await within(viaWeb3Forms(), 8000)) return true;
+    return await within(viaFormSubmit(), 8000);
   };
 
   // 2) save the lead in the Google Sheet CRM (once its URL is set)
@@ -677,7 +681,7 @@ document.querySelectorAll(".lead-form").forEach(f => f.addEventListener("submit"
     }
   };
 
-  const [mailed, saved] = await Promise.all([within(emailLead(), 8000), within(sheetLead(), 8000)]);
+  const [mailed, saved] = await Promise.all([emailLead(), within(sheetLead(), 8000)]);
   const sent = !!(mailed || saved);
   window.dataLayer = window.dataLayer || [];
   dataLayer.push({event:"lead_submit", form_source:f.dataset.source, lead_sent:sent});
