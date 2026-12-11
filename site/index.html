@@ -157,7 +157,7 @@ a{color:inherit}
         <label>Name<input name="name" autocomplete="name" required placeholder="Your full name"></label>
         <label>Phone number<span class="ph"><span>+91</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" required placeholder="10-digit mobile"></span></label>
         <label>Email ID<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div style="display:none" aria-hidden="true"><input type="text" name="et_hp" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"></div>
         <div class="err" role="alert"></div>
         <button class="btn" type="submit">Get Price Details</button>
         <p class="note">By submitting, you agree to be contacted by call, SMS, email or WhatsApp.</p>
@@ -388,7 +388,7 @@ body.unlocked .fp .im .zoom{display:block}
         <label>Name<input name="name" autocomplete="name" required placeholder="Your full name"></label>
         <label>Phone number<span class="ph"><span>+91</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" required placeholder="10-digit mobile"></span></label>
         <label>Email ID<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div style="display:none" aria-hidden="true"><input type="text" name="et_hp" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"></div>
         <div class="err" role="alert"></div>
         <button class="btn" type="submit">Schedule Site Visit</button>
         <p class="note">By submitting, you agree to be contacted by call, SMS, email or WhatsApp.</p>
@@ -491,7 +491,7 @@ footer address{font-style:normal;text-transform:uppercase;line-height:1.8}
       <label>Name<input name="name" autocomplete="name" required placeholder="Your full name"></label>
       <label>Phone number<span class="ph"><span>+91</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" required placeholder="10-digit mobile"></span></label>
       <label>Email ID<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div style="display:none" aria-hidden="true"><input type="text" name="et_hp" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"></div>
         <div class="err" role="alert"></div>
       <button class="btn" type="submit">Submit</button>
     </form>
@@ -635,7 +635,8 @@ document.querySelectorAll(".lead-form").forEach(f => f.addEventListener("submit"
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) msg = "Please enter a valid email ID.";
   err.textContent = msg;
   if (msg) return;
-  const lead = { name, email, phone:"+91"+phone, project:"Elegant Tranquility", source:f.dataset.source, interest:f.dataset.interest||"", config:f.config?.value||"", budget:f.budget?.value||"", page:location.href, website:f.website?.value||"", ...track, time:new Date().toString() };
+  const hpFilled = !!(f.et_hp && f.et_hp.value);   // hidden anti-spam field; autofill can fill it, so it only flags, never blocks
+  const lead = { name, email, phone:"+91"+phone, project:"Elegant Tranquility", source:f.dataset.source, interest:f.dataset.interest||"", config:f.config?.value||"", budget:f.budget?.value||"", page:location.href, website:"", ...track, time:new Date().toString() };
   let tab = null;
   try { tab = window.open("", "_blank"); } catch(x){ tab = null; }   // opened during the click so browsers allow it
   btn.disabled = true; const label = btn.textContent; btn.textContent = "Submitting…";
@@ -650,9 +651,9 @@ document.querySelectorAll(".lead-form").forEach(f => f.addEventListener("submit"
     "Campaign": track.utm_campaign || "-", "Keyword": track.utm_term || "-",
     "Page": location.href, "Submitted at": new Date().toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})
   };
-  const subject = `New lead: ${name} – Elegant Tranquility`;
+  const subject = (hpFilled ? "[Check: possible spam] " : "") + `New lead: ${name} – Elegant Tranquility`;
   const postJSON = async (url, data) => {
-    const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data)});
+    const r = await fetch(url, {method:"POST", keepalive:true, headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data)});
     const j = await r.json().catch(() => ({}));
     if (!(r.ok && j.success !== false && String(j.success) !== "false")) console.warn("Lead email failed:", url, r.status, j);
     return r.ok && j.success !== false && String(j.success) !== "false";
@@ -662,7 +663,6 @@ document.querySelectorAll(".lead-form").forEach(f => f.addEventListener("submit"
   const viaFormSubmit = () => CONFIG.leadEmail ? postJSON("https://formsubmit.co/ajax/" + CONFIG.leadEmail,
     {_subject: subject, _template: "table", _captcha: "false", ...details}).catch(e => (console.warn("FormSubmit error:", e), false)) : Promise.resolve(false);
   const emailLead = async () => {
-    if (lead.website) return false;                      // hidden honeypot filled = bot
     if (await within(viaWeb3Forms(), 8000)) return true;
     return await within(viaFormSubmit(), 8000);
   };
