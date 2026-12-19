@@ -697,12 +697,8 @@ document.querySelectorAll(".lead-form").forEach(f => f.addEventListener("submit"
   if (msg) return;
   const hpFilled = !!(f.et_hp && f.et_hp.value);   // hidden anti-spam field; autofill can fill it, so it only flags, never blocks
   const lead = { name, email, phone:"+91"+phone, project:"Elegant Tranquility", source:f.dataset.source, interest:f.dataset.interest||"", config:f.config?.value||"", budget:f.budget?.value||"", page:location.href, website:"", ...track, time:new Date().toString() };
-  let tab = null;
-  try { tab = window.open("", "_blank"); } catch(x){ tab = null; }   // opened during the click so browsers allow it
-  btn.disabled = true; const label = btn.textContent; btn.textContent = "Submitting…";
-  const within = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(false), ms))]);
-
-  // 1) email the lead: Web3Forms first, FormSubmit only if Web3Forms fails
+  // Everything below runs instantly: the lead is sent in the background (keepalive requests
+  // keep going even after the page changes), and the thank-you page opens without waiting.
   const formLabel = {hero:"Top form", "enquiry-section":"Site-visit form", popup:"Pop-up form"}[lead.source] || lead.source;
   const details = {
     Name: name, Phone: lead.phone, Email: email,
@@ -712,46 +708,33 @@ document.querySelectorAll(".lead-form").forEach(f => f.addEventListener("submit"
     "Page": location.href, "Submitted at": new Date().toLocaleString("en-IN", {timeZone:"Asia/Kolkata"})
   };
   const subject = (hpFilled ? "[Check: possible spam] " : "") + `New lead: ${name} – Elegant Tranquility`;
-  const postJSON = async (url, data) => {
-    const r = await fetch(url, {method:"POST", keepalive:true, headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data)});
-    const j = await r.json().catch(() => ({}));
-    if (!(r.ok && j.success !== false && String(j.success) !== "false")) console.warn("Lead email failed:", url, r.status, j);
-    return r.ok && j.success !== false && String(j.success) !== "false";
-  };
-  const viaWeb3Forms = () => CONFIG.web3formsKey ? postJSON("https://api.web3forms.com/submit",
-    {access_key: CONFIG.web3formsKey, subject, from_name: "Elegant Tranquility website", replyto: email, botcheck: "", ...details}).catch(e => (console.warn("Web3Forms error:", e), false)) : Promise.resolve(false);
-  const viaFormSubmit = () => CONFIG.leadEmail ? postJSON("https://formsubmit.co/ajax/" + CONFIG.leadEmail,
-    {_subject: subject, _template: "table", _captcha: "false", ...details}).catch(e => (console.warn("FormSubmit error:", e), false)) : Promise.resolve(false);
-  const emailLead = async () => {
-    if (await within(viaWeb3Forms(), 8000)) return true;
-    return await within(viaFormSubmit(), 8000);
-  };
+  const postJSON = (url, data) => fetch(url, {method:"POST", keepalive:true, headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data)})
+    .then(r => r.json().catch(() => ({})).then(j => r.ok && j.success !== false && String(j.success) !== "false"))
+    .catch(e => (console.warn("Lead email error:", url, e), false));
 
-  // 2) save the lead in the Google Sheet CRM (once its URL is set)
-  const sheetLead = async () => {
-    if (!(CONFIG.endpoint && CONFIG.endpoint.startsWith("https://"))) return false;
-    const body = JSON.stringify(lead);   // text/plain avoids a CORS preflight, which Google Apps Script does not answer
-    try {
-      const r = await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body});
-      const j = await r.json().catch(()=>({ok:r.ok}));
-      return !!j.ok;
-    } catch(x){
-      // response unreadable (CORS): send again blind; the CRM ignores a repeat from the same phone within 3 minutes
-      try { await fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}); return true; } catch(y){ return false; }
-    }
-  };
+  // 1) email: Web3Forms, and FormSubmit as a backup if Web3Forms fails
+  if (CONFIG.web3formsKey) {
+    postJSON("https://api.web3forms.com/submit", {access_key: CONFIG.web3formsKey, subject, from_name: "Elegant Tranquility website", replyto: email, botcheck: "", ...details})
+      .then(ok => { if (!ok && CONFIG.leadEmail) postJSON("https://formsubmit.co/ajax/" + CONFIG.leadEmail, {_subject: subject, _template: "table", _captcha: "false", ...details}); });
+  } else if (CONFIG.leadEmail) {
+    postJSON("https://formsubmit.co/ajax/" + CONFIG.leadEmail, {_subject: subject, _template: "table", _captcha: "false", ...details});
+  }
+  // 2) Google Sheet CRM (fire and forget; the CRM ignores a repeat from the same phone within 3 minutes)
+  if (CONFIG.endpoint && CONFIG.endpoint.startsWith("https://")) {
+    fetch(CONFIG.endpoint, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(lead)})
+      .catch(e => console.warn("CRM error:", e));
+  }
 
-  const [mailed, saved] = await Promise.all([emailLead(), within(sheetLead(), 8000)]);
-  const sent = !!(mailed || saved);
   window.dataLayer = window.dataLayer || [];
-  dataLayer.push({event:"lead_submit", form_source:f.dataset.source, lead_sent:sent});
+  dataLayer.push({event:"lead_submit", form_source:f.dataset.source, lead_sent:true});
   try { sessionStorage.setItem("et_lead","1"); } catch(x){}
   document.body.classList.add("unlocked");
-  try { localStorage.setItem("et_lead_data", JSON.stringify({name, phone, email, source:f.dataset.source, interest:lead.interest, config:lead.config, budget:lead.budget, sent})); } catch(x){}
-  const ty = "thankyou.html" + (sent ? "" : "?s=0");
-  btn.disabled = false; btn.textContent = label; f.reset(); closeAll();
-  if (tab && !tab.closed) { try { tab.location.href = new URL(ty, location.href).href; } catch(x){ location.href = ty; } }
-  else location.href = ty;
+  try { localStorage.setItem("et_lead_data", JSON.stringify({name, phone, email, source:f.dataset.source, interest:lead.interest, config:lead.config, budget:lead.budget, sent:true})); } catch(x){}
+  f.reset(); closeAll();
+  const ty = new URL("thankyou.html", location.href).href;
+  let tab = null;
+  try { tab = window.open(ty, "_blank"); } catch(x){ tab = null; }   // still inside the click, so browsers allow it
+  if (!tab) setTimeout(() => { location.href = ty; }, 150);           // pop-up blocked: open it in this tab instead
 }));
 }
 </script>
