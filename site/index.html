@@ -47,8 +47,8 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);max-width:none}
 .cp{display:flex;align-items:center;gap:8px;text-decoration:none}
-.cp img{height:40px;width:auto}
-.cp small{font-size:11px;line-height:1.25;color:var(--mute)}
+.cp img{height:48px;width:auto;display:block}
+@media(max-width:760px){.cp img{height:42px}}
 .nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:600}
 .nav a{text-decoration:none;color:var(--ink)}.nav a:hover{color:var(--rose)}
 .top .call{margin-left:8px;min-height:40px;padding:0 16px;font-size:14px}
@@ -69,9 +69,8 @@ a{color:inherit}
 </style>
 <header class="top">
   <div class="wrap">
-    <a class="cp" href="#top" aria-label="Elegant Hermitage, Authorised Channel Partner">
-      <img src="img/channel-partner.png" alt="Elegant Hermitage – Authorised Channel Partner" width="90" height="40">
-      <small>Authorised<br>Channel Partner</small>
+    <a class="cp" href="#top" aria-label="Elegant Tranquility – Authorised Channel Partner">
+      <img src="img/et-logo.png" alt="Elegant Tranquility – Authorised Channel Partner" width="150" height="48">
     </a>
     <nav class="nav" id="siteNav" aria-label="Sections">
       <a href="#overview">Overview</a><a href="#price">Price Plan</a><a href="#plans">Floor Plans</a><a href="#amenities">Amenities</a><a href="#location">Location</a><a href="#gallery">Gallery</a><a href="#enquire">Enquire</a>
@@ -137,8 +136,8 @@ a{color:inherit}
   .facts .tag{display:none}
   .facts .mtag{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font-size:15px;font-weight:600;color:#fbeeee;text-shadow:0 1px 10px rgba(20,8,10,.5)}
   .chip{background:#f4e4e2;color:var(--plum);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;text-shadow:none;white-space:nowrap}
-  .card{grid-area:form;margin-top:2px;padding:18px 18px 16px;border-radius:20px;background:rgba(255,255,255,.98);box-shadow:0 20px 44px rgba(20,8,10,.3),0 0 0 1px rgba(244,228,226,.6)}
-  .card h2{font-size:22px}.card p.sub{font-size:13px;margin:4px 0 12px}
+  .hero .card{grid-area:form;margin-top:2px;padding:18px 18px 16px;border-radius:20px;background:rgba(255,255,255,.98);box-shadow:0 20px 44px rgba(20,8,10,.3),0 0 0 1px rgba(244,228,226,.6)}
+  .hero .card h2{font-size:22px}.hero .card p.sub{font-size:13px;margin:4px 0 12px}
   .facts ul{grid-area:list;margin:28px 0 18px}
   .kpis{grid-area:kpi;grid-template-columns:1fr}
   .kpis>div:not(.poss){display:flex;justify-content:space-between;align-items:baseline;gap:12px}
@@ -358,17 +357,28 @@ body.unlocked .fp .im .zoom{display:block}
 
 <style>
 #enquire{background:var(--blush)}
-.enq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,5vw,72px);align-items:center}
-.enq ul{padding-left:20px;margin:18px 0 0;color:var(--ink)}
-.enq li{margin:6px 0}
-.enq .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.enq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,88px);align-items:center;max-width:1100px}
+.enq .intro h2{margin-bottom:4px}
+.enq ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;color:var(--ink)}
+.enq li{display:flex;align-items:center;gap:12px;font-size:16px;margin:0}
+.enq li::before{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f5d5d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 0 0 1px var(--line)}
+.enq .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.enq .card{box-shadow:0 18px 44px rgba(63,42,45,.16)}
 .f .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:900px){.enq{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .enq{grid-template-columns:minmax(0,1fr);gap:28px;max-width:560px}
+}
+@media(max-width:600px){
+  .enq .ctas{display:grid;grid-template-columns:1fr 1fr}
+  .enq .ctas .btn{padding:0 12px;font-size:14px}
+  .enq .card{padding:22px 18px}
+  .enq .card h2{font-size:24px}
+}
 @media(max-width:420px){.f .two{grid-template-columns:1fr}}
 </style>
 <section class="band" id="enquire">
   <div class="wrap enq">
-    <div>
+    <div class="intro">
       <h2>Book a site visit</h2>
       <p class="lead">Tell us what you are looking for and a relationship manager will get back to you.</p>
       <ul>
