@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://tranquility-sales-office.com/sitemap.xml
